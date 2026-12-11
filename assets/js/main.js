@@ -144,6 +144,10 @@
       album: "https://photos.app.goo.gl/5bY4qnBpbMTH6uJW6", albumCount: 191,
       photos: ["fall24-135", "fall24-146", "fall24-148", "fall24-022", "fall24-034", "fall24-008", "fall24-020", "fall24-024", "fall24-031",
         "fall24-036", "fall24-066", "fall24-069", "fall24-077", "fall24-127", "fall24-141", "fall24-143", "fall24-164", "fall24-165"] },
+    { id: "spring23", season: "Spring 2023", title: "Product Expo", date: "Google for Startups",
+      parts: [[1, 9, "Bootcamp"], [10, 12, "Product Expo"]],
+      photos: ["spring23-010", "spring23-011", "spring23-001", "spring23-004", "spring23-012", "spring23-002", "spring23-003",
+        "spring23-007", "spring23-008", "spring23-009", "spring23-005", "spring23-006"] },
     { id: "fall22", season: "Fall 2022", title: "Bootcamp sessions", date: "",
       photos: ["fall22-010", "fall22-002", "fall22-003", "fall22-006", "fall22-005", "fall22-001", "fall22-004", "fall22-007", "fall22-008", "fall22-009"] }
   ];
