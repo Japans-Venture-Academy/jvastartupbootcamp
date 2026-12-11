@@ -875,6 +875,7 @@ a.org:focus-visible .org__logo { outline: 2px solid var(--red-hi); outline-offse
 .bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(90px, 11vw, 150px); gap: 8px; }
 .bento button { position: relative; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: #121216; cursor: zoom-in; }
 .bento button:first-child { grid-column: span 2; grid-row: span 2; }
+.bento button:nth-child(4):last-child { grid-column: span 2; }   /* a season with only 4 photos: the last tile fills the row */
 .bento img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.86); transition: transform .5s var(--ease), filter .3s; }
 .bento button:hover img { transform: scale(1.05); filter: none; }
 .season__more { display: flex; flex-wrap: wrap; gap: 10px; }
