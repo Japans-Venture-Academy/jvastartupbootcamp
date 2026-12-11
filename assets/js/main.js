@@ -60,11 +60,29 @@
     { name: "Ryuto Thai", url: "https://www.linkedin.com/in/ryutothai/", org: "Amazon" }
   ];
 
-  // Judges carousel on the schedule page. Names are hidden until the lineup is announced.
+  // Judges carousel on the schedule page. photo: a 4:5 portrait in assets/img/judges/ (600×750 webp).
+  // A judge without a name shows as a "To be announced" silhouette.
   const JUDGES = [
-    { role: "Judge", tags: ["Judging", "Founder"] },
-    { role: "Judge", tags: ["Judging", "Investor"] },
-    { role: "Judge", tags: ["Judging", "Coach"] }
+    { name: "Ryuta Shibusawa", role: "KIBOW Social Investment Fund · GLOBIS",
+      photo: "assets/img/judges/ryuta-shibusawa.webp", url: "https://www.linkedin.com/in/ryuta-shibusawa-japan/",
+      bio: "Ryuta Shibusawa is an investment professional at KIBOW Social Investment Fund and at G-Challenge Fund of GLOBIS. He is a former aid worker across multiple countries such as Zimbabwe, Nepal and Yemen, and holds an MBA from ESADE (Spain). He invests in and supports impact-driven startups, focusing on sustainable social change through collaboration with mission-driven entrepreneurs.",
+      tags: ["Investor", "Impact"] },
+    { name: "Masato Nakamura", role: "General Partner · PARTNERS FUND",
+      photo: "assets/img/judges/masato-nakamura.webp", url: "https://www.linkedin.com/in/masato-nakamura-51339930/",
+      bio: "Masato Nakamura is a General Partner at PARTNERS FUND, a Japan-based venture capital firm focused on seed-stage investments. Prior to joining PARTNERS FUND, he held positions at Takeda Pharmaceutical and SoftBank Group and helped establish the Osaka office of Plug and Play Japan. He holds an MBA with Distinction from the University of Cambridge. He invests in and supports early-stage startups, with a particular interest in AI and roll-up strategies, leveraging his international experience to connect Japanese startups with global opportunities.",
+      tags: ["Investor", "Seed", "AI"] },
+    { name: "Chinh Q. Tran", role: "Managing Member · 3P Ventures",
+      photo: "assets/img/judges/chinh-tran.webp", url: "https://www.linkedin.com/in/chinhqtran",
+      bio: "Chinh Q. Tran is the Managing Member of 3P Ventures, a venture capital firm that builds bridges for technology between the U.S. and Japan. A Johns Hopkins University alumnus, he brings 15 years of experience building business-critical systems at Disney and Yahoo. At 3P Ventures, he brings U.S. research and intellectual property into Japan's industrial ecosystem, and helps Japanese deep tech founders in robotics, advanced manufacturing and physical AI scale into North America. Investing from Seed to Series A, he gives hands-on support on unit economics, cross-border hiring and go-to-market execution, with a focus on turning high-barrier technology into scalable, market-ready businesses.",
+      tags: ["Investor", "Deep tech", "U.S. × Japan"] },
+    { name: "Omid Asgari", role: "Associate Professor · Tokyo International University",
+      photo: "assets/img/judges/omid-asgari.webp", url: "https://omidasgari.me/", link: "Website",
+      bio: "Omid Asgari is an Associate Professor of Neuromarketing at Tokyo International University (TIU) and a serial impactful venture builder specializing in applied neuroscience and brain-driven decision-making. Having built and bootstrapped four active companies: DCG Lab (neuromarketing and branding consultancy), Brainbox (brain-driven courses for entrepreneurs and leaders), Greenment (sustainable clean-tech) and Girafa (a platform connecting content creators), he brings hands-on startup experience alongside global academic and consulting expertise across Europe, the Middle East, Mexico and Japan. At TIU, he teaches six courses covering startup fundraising and venture strategies, innovation, value creation for entrepreneurs and neuromarketing, while developing the Founder Readiness Index to evaluate entrepreneurial potential. As a judge, he provides practical feedback on customer psychology, brand positioning and turning early concepts into market-ready ventures.",
+      tags: ["Professor", "Founder", "Neuromarketing"] },
+    { name: "Nick Brinkworth", role: "GGV",
+      photo: "assets/img/judges/nick-brinkworth.webp", url: "https://www.linkedin.com/in/nick-brinkworth-266799189",
+      bio: "Originally from New Jersey, Nick moved to Tokyo in 2024, drawn by a curiosity for Japan's culture, food and fast-paced city life. Having always been inspired by the supportive and creative folks in the startup and venture scene, he joined GGV in 2025. You can catch Nick in his spare time playing basketball or chess.",
+      tags: ["Venture", "Tokyo"] }
   ];
 
   const FAQ = [
@@ -425,7 +443,18 @@ void main() {
   const SIL = '<svg viewBox="0 0 200 220" aria-hidden="true"><circle cx="100" cy="78" r="44"/><path d="M14 220c0-52 38-92 86-92s86 40 86 92z"/></svg>';
   const ctrack = $("#carousel-track"), dotsEl = $("#carousel-dots"), carousel = $("#carousel");
   if (ctrack) {
-    ctrack.innerHTML = JUDGES.map((p, i) => `
+    const linkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+    ctrack.innerHTML = JUDGES.map((p, i) => p.name ? `
+      <article class="slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${JUDGES.length}: ${esc(p.name)}">
+        <div class="slide__avatar slide__avatar--photo">${p.photo ? `<img src="${esc(p.photo)}" alt="Portrait of ${esc(p.name)}" width="600" height="750" loading="${i ? "lazy" : "eager"}" decoding="async">` : SIL}</div>
+        <div>
+          <p class="slide__role">${esc(p.role)}</p>
+          <h3 class="slide__name">${esc(p.name)}</h3>
+          <p class="slide__text">${esc(p.bio)}</p>
+          <div class="slide__tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
+          ${p.url ? `<a class="slide__link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.link || "LinkedIn")}${linkIcon}<span class="sr-only"> of ${esc(p.name)} (opens in a new tab)</span></a>` : ""}
+        </div>
+      </article>` : `
       <article class="slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${JUDGES.length}">
         <div class="slide__avatar">${SIL}<span class="q" aria-hidden="true">?</span></div>
         <div>
@@ -435,7 +464,7 @@ void main() {
           <div class="slide__tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
         </div>
       </article>`).join("");
-    dotsEl.innerHTML = JUDGES.map((p, i) => `<button type="button" role="tab" aria-label="Show slide ${i + 1}: ${esc(p.role)}" aria-selected="${i === 0}"></button>`).join("");
+    dotsEl.innerHTML = JUDGES.map((p, i) => `<button type="button" role="tab" aria-label="Show slide ${i + 1}: ${esc(p.name || p.role)}" aria-selected="${i === 0}"></button>`).join("");
     const slides = $$(".slide", ctrack), dots = $$("button", dotsEl);
     let cur = 0, timer = null;
     const go = n => {
