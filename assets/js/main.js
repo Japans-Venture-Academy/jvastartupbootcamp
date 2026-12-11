@@ -143,7 +143,9 @@
     { id: "fall24", season: "Fall 2024", title: "Product Expo", date: "Tue, Dec 10, 2024 · Google Office, Shibuya",
       album: "https://photos.app.goo.gl/5bY4qnBpbMTH6uJW6", albumCount: 191,
       photos: ["fall24-135", "fall24-146", "fall24-148", "fall24-022", "fall24-034", "fall24-008", "fall24-020", "fall24-024", "fall24-031",
-        "fall24-036", "fall24-066", "fall24-069", "fall24-077", "fall24-127", "fall24-141", "fall24-143", "fall24-164", "fall24-165"] }
+        "fall24-036", "fall24-066", "fall24-069", "fall24-077", "fall24-127", "fall24-141", "fall24-143", "fall24-164", "fall24-165"] },
+    { id: "fall22", season: "Fall 2022", title: "Bootcamp sessions", date: "",
+      photos: ["fall22-010", "fall22-002", "fall22-003", "fall22-006", "fall22-005", "fall22-001", "fall22-004", "fall22-007", "fall22-008", "fall22-009"] }
   ];
   /* =================================================== */
 
@@ -591,7 +593,7 @@ void main() {
     };
     const drawSeason = () => {
       const s = SEASONS.find(x => x.id === current);
-      seasonBox.innerHTML = `<p class="season__meta"><b>${esc(s.title)}</b> · ${esc(s.date)}</p>
+      seasonBox.innerHTML = `<p class="season__meta"><b>${esc(s.title)}</b>${s.date ? ` · ${esc(s.date)}` : ""}</p>
         <div class="bento">${s.photos.slice(0, 5).map((id, i) => `<button type="button" data-i="${i}" aria-label="Open photo ${i + 1} of ${s.photos.length}"><img src="${photoUrl(id, true)}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>
         <div class="season__more"><button class="ghost" type="button" data-i="0">See all ${s.photos.length} photos</button>
           ${s.album ? `<a class="ghost" href="${esc(s.album)}" target="_blank" rel="noopener">Full album${s.albumCount ? ` (${s.albumCount} photos)` : ""} <span aria-hidden="true">↗</span><span class="sr-only"> on Google Photos, opens in a new tab</span></a>` : ""}</div>`;

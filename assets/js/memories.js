@@ -13,11 +13,13 @@
     "fall24-077", "fall24-123", "fall24-127", "fall24-146", "fall24-148", "fall24-153", "fall24-165", "fall24-181",
     "fall25-003", "fall25-007", "fall25-011", "fall25-012", "fall25-015", "fall25-020", "fall25-028", "fall25-029",
     "fall25-031", "fall25-033", "fall25-036", "fall25-056", "fall25-060", "fall25-068", "fall25-071", "fall25-082",
-    "fall25-086", "fall25-123", "fall25-139", "fall25-159", "fall25-166", "fall25-189"
+    "fall25-086", "fall25-123", "fall25-139", "fall25-159", "fall25-166", "fall25-189",
+    "fall22-001", "fall22-003", "fall22-005", "fall22-006", "fall22-010"
   ];
   // Caption shown on hover. Fall 2025 photos 1–20 are a bootcamp session (Dec 2), 167+ the Venture Café night (Dec 18).
   const caption = id => {
     const [album, n] = id.split("-"), k = +n;
+    if (album === "fall22") return "Fall 2022 · Bootcamp";
     if (album === "fall24") return "Fall 2024 · Product Expo";
     if (k <= 20) return "Fall 2025 · Bootcamp session";
     if (k >= 167) return "Fall 2025 · Venture Café";
