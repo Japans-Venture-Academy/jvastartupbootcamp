@@ -30,7 +30,7 @@
   const SCHEDULE = [
     { start: "18:45", end: "19:00", title: "Doors open", desc: "Check in at reception and find a seat.", cat: "checkin" },
     { start: "19:00", end: "19:15", title: "Opening", desc: "Welcome, then a quick intro to JVA, the venue and tonight's startups.", cat: "stage" },
-    { start: "19:15", end: "20:00", title: "Startup pitches", desc: "Four teams take the stage: a 3-minute pitch and 5 minutes of Q&A each.", cat: "stage" },
+    { start: "19:15", end: "20:00", title: "Startup pitches", desc: "Five teams take the stage: a 3-minute pitch and 5 minutes of Q&A each.", cat: "stage" },
     { start: "20:00", end: "20:10", title: "Invest in startups", desc: "Back the startups you believe in.", cat: "invest" },
     { start: "20:10", end: "20:50", title: "Networking & startup booths", desc: "Meet the founders, investors and guests, and explore the startup booths. Looking for an internship or your next role? Ask at the booths.", cat: "network" },
     { start: "20:50", end: "21:00", title: "Results & closing", desc: "Award results, closing remarks and a group photo.", cat: "stage" }
@@ -61,15 +61,18 @@
   ];
 
   // Cohort teams section on the expo page: one row per startup, numbered 01, 02, ... in this order.
-  // `ja` is an optional Japanese name shown under the startup name.
+  // `ja` is an optional Japanese name shown under the startup name. `team` (team name) is optional.
+  // `photo`: the team's expo poster, a 4:5 webp in assets/img/teams/ (720×900).
   const TEAMS = [
-    { startup: "Aeruba", team: "Kohkis", members: ["Tomoya", "Louis", "Minh"],
+    { startup: "Aeruba", team: "Kohkis", members: ["Tomoya", "Louis", "Minh"], photo: "assets/img/teams/aeruba.webp",
       pitch: "A dating app for young people in Tokyo who like going out. No swiping, no texting: just meet someone real nearby within 15 minutes." },
-    { startup: "CommuMate", ja: "コミュメイト", team: "Random Koreans", members: ["Sangyeon", "Inkyo", "Woojin"],
+    { startup: "Cogita", members: ["Emma"], photo: "assets/img/teams/cogita.webp",
+      pitch: "Personalized math for international-school kids. A 5-minute diagnostic finds out why a child is stuck, then lessons are built around what they love: football becomes ratios, fashion becomes fractions." },
+    { startup: "CommuMate", ja: "コミュメイト", team: "Random Koreans", members: ["Sangyeon", "Inkyo", "Woojin"], photo: "assets/img/teams/commumate.webp",
       pitch: "An online village hall where elders connect and talk with each other, so no one is left isolated or lonely." },
-    { startup: "Folio", team: "Three Musketeers", members: ["Rino", "Aryyan", "Aung", "Jason"],
+    { startup: "Folio", team: "Three Musketeers", members: ["Rino", "Aryyan", "Aung", "Jason"], photo: "assets/img/teams/folio.webp",
       pitch: "Helping students gain hands-on experience through short-term projects with companies." },
-    { startup: "WEARÉ", team: "Beauty Power", members: ["Konstantin", "Gia Linh", "Enkhtselmeg"],
+    { startup: "WEARÉ", team: "Beauty Power", members: ["Konstantin", "Gia Linh", "Enkhtselmeg"], photo: "assets/img/teams/weare.webp",
       pitch: "Discover your next look, see it on yourself and make it yours, with AI." }
   ];
 
@@ -538,12 +541,13 @@ void main() {
   const teamGrid = $("#team-grid");
   const andList = a => a.length > 1 ? `${a.slice(0, -1).join(", ")} & ${a[a.length - 1]}` : a.join("");
   if (teamGrid) teamGrid.innerHTML = TEAMS.map((t, i) => `
-    <li class="trow" data-reveal="up" style="--d:${i * .06}s">
+    <li class="trow${t.photo ? " trow--photo" : ""}" data-reveal="up" style="--d:${i * .06}s">
       <span class="trow__no">${pad(i + 1)}</span>
+      ${t.photo ? `<figure class="trow__photo"><img src="${esc(t.photo)}" alt="${esc(`${t.startup} team poster: ${andList(t.members)}`)}" width="720" height="900" loading="lazy" decoding="async"></figure>` : ""}
       <h3 class="trow__name">${esc(t.startup)}${t.ja ? `<span class="trow__ja" lang="ja">${esc(t.ja)}</span>` : ""}</h3>
       <div class="trow__body">
         <p class="trow__pitch">${esc(t.pitch)}</p>
-        <p class="trow__team"><b>${esc(t.team)}</b><i aria-hidden="true">/</i>${esc(andList(t.members))}</p>
+        <p class="trow__team">${t.team ? `<b>${esc(t.team)}</b><i aria-hidden="true">/</i>` : ""}${esc(andList(t.members))}</p>
       </div>
     </li>`).join("");
 
