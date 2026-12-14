@@ -21,6 +21,7 @@ assets/js/fx.js       home only: hero title planets + rocket, About flight scene
 assets/js/memories.js photo stars on the home page and journey.html
 assets/img/           JVA logo, Shibuya City / Shibuya Startup Support logos, favicons
 assets/img/photos/    past cohort photos, one folder per album
+assets/img/teams/     this cohort's team posters (4:5, 720×900), shown on expo.html#teams
 ```
 
 ## Editing content
@@ -31,7 +32,7 @@ Most event data lives at the top of `assets/js/main.js`:
 | --- | --- |
 | Luma URL, start and end time, contact emails, venue; the Apply link and labels the Register buttons switch to after the event | `CONFIG` |
 | Calendar timeline sessions, colours and time range | `SCHEDULE`, `CATEGORIES`, `TIMELINE` |
-| Cohort teams list on `expo.html#teams`: startup name, optional Japanese name (`ja`), one-liner, team name and members. Rows are numbered 01, 02, ... in this order | `TEAMS` |
+| Cohort teams list on `expo.html#teams`: startup name, optional Japanese name (`ja`), one-liner, optional team name, members and the team's poster (`photo`, a 4:5 WebP in `assets/img/teams/`, 720×900). Rows are numbered 01, 02, ... in this order | `TEAMS` |
 | Judges carousel | `JUDGES` |
 | Mentor / lecturer thank-you marquee | `MENTORS`, `LECTURERS` |
 | FAQ: "The Bootcamp" and "The Product Expo" groups. An answer is text, or `{ intro, steps, cta }` for a numbered list. `expo.html` lists only the group named in its `data-faq-group` | `FAQ` |

@@ -536,10 +536,18 @@ a.org:focus-visible .org__logo { outline: 2px solid var(--red-hi); outline-offse
 .trow__team { margin-top: 14px; font-size: 14.5px; color: var(--ink-50); }
 .trow__team b { font-weight: 700; color: #fff; }
 .trow__team i { margin: 0 8px; font-style: normal; color: var(--red-text); }
+/* a row with the team's poster: number | poster | name over pitch */
+.trow--photo { grid-template-columns: 48px clamp(150px, 17vw, 220px) minmax(0, 1fr); grid-template-areas: "no photo name" "no photo body"; grid-template-rows: auto 1fr; }
+.trow--photo .trow__no { grid-area: no; }
+.trow--photo .trow__name { grid-area: name; padding: 6px 0 0 clamp(24px, 3.4vw, 48px); }
+.trow--photo .trow__body { grid-area: body; padding: 18px 0 0 clamp(24px, 3.4vw, 48px); }
+.trow__photo { grid-area: photo; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 16px; border: 1px solid var(--line); background: rgba(255, 255, 255, .04); }
+.trow__photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
 @media (hover: hover) and (pointer: fine) {
   .trow:hover { background: linear-gradient(90deg, rgba(233, 29, 29, .08), transparent 75%); }
   .trow:hover::before { transform: scaleX(1); }
   .trow:hover .trow__no { color: var(--red-text); }
+  .trow:hover .trow__photo img { transform: scale(1.04); }
 }
 
 /* ---------- mentors & lecturers ---------- */
@@ -685,6 +693,10 @@ a.org:focus-visible .org__logo { outline: 2px solid var(--red-hi); outline-offse
   .trow__no { padding-top: 0; margin-bottom: 14px; }
   .trow__ja { display: block; margin: 10px 0 0; vertical-align: 0; }
   .trow__body { padding: 16px 0 0; }
+  .trow--photo { grid-template-columns: minmax(0, 1fr); grid-template-areas: "no" "photo" "name" "body"; grid-template-rows: none; }
+  .trow__photo { width: min(100%, 340px); margin-bottom: 22px; }
+  .trow--photo .trow__name { padding: 0; }
+  .trow--photo .trow__body { padding: 16px 0 0; }
   .totop { right: 16px; bottom: 16px; width: 46px; height: 46px; }
 }
 @media (max-width: 420px) {
